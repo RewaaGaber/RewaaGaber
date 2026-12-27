@@ -7,7 +7,9 @@
 
 I turn designs into websites and dashboards that load fast and stay clear on any screen, in English and in Arabic. Right now I work on the front end of [Cartly](https://cartly.sa/en). Most of my code is in private repositories.
 
-<a href="https://www.linkedin.com/in/rewaa-arafa"><img src="assets/link-linkedin.svg" height="48" alt="Message me on LinkedIn"></a>
+<a href="https://www.linkedin.com/in/rewaa-arafa"><img src="assets/link-linkedin.svg" height="48" align="middle" alt="Message me on LinkedIn"></a>
+&nbsp;
+<img src="https://komarev.com/ghpvc/?username=RewaaGaber&label=Profile+views&color=c92b63&style=for-the-badge" height="34" align="middle" alt="Profile views">
 
 ## What I build with
 
