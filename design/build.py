@@ -18,7 +18,7 @@ OUT = HERE.parent / "assets"
 FONT = HERE / "Archivo.ttf"
 
 SUN, PLUM, ROSE = "#ffc533", "#2b1038", "#c92b63"
-LEAF, CARTLY, RISHA, WINE, SKY = "#1a6640", "#1f57e0", "#7a2591", "#8c1c43", "#a3c9ff"
+LEAF, BLUE, PURPLE, SKY = "#1a6640", "#1f57e0", "#7a2591", "#a3c9ff"
 
 tt = TTFont(FONT)
 UPM = tt["head"].unitsPerEm
@@ -92,7 +92,7 @@ def img(name, x, y, w, h, extra=""):
     return f'<image href="data:image/webp;base64,{data}" x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" {extra}/>'
 
 
-def save(name, w, h, body, css="", label="", radius=0, bg=None, shift=0, full=None):
+def save(name, w, h, body, css="", label="", radius=0, bg=None):
     if css:
         css = f"<style>{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>"
     if radius:
@@ -100,8 +100,6 @@ def save(name, w, h, body, css="", label="", radius=0, bg=None, shift=0, full=No
             f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{radius}"/></clipPath>'
             f'<g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="{bg}"/>{body}</g>'
         )
-    if full:
-        body, w = f'<g transform="translate({shift} 0)">{body}</g>', full
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">'
         f"<title>{label}</title>{css}{body}</svg>"
@@ -180,86 +178,6 @@ def hero(name, moving):
     print("  resting width", round(w0, 1))
 
 
-# ---------------------------------------------------------------- project cards
-
-SWING = "@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}.swing{animation:swing 2.6s ease-in-out infinite alternate}"
-
-
-def phone(name, x, y, w, tilt=0):
-    """A phone showing a screenshot. x, y is its top left corner."""
-    h = w * 909 / 420
-    b, r = w * 0.035, w * 0.13
-    return (
-        f'<g transform="rotate({tilt} {n(x + w / 2)} {n(y + h / 2)})">'
-        f'<rect x="{n(x - b)}" y="{n(y - b)}" width="{n(w + 2 * b)}" height="{n(h + 2 * b)}" rx="{n(r + b)}" fill="{PLUM}"/>'
-        f'<clipPath id="p-{name}"><rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" rx="{n(r)}"/></clipPath>'
-        f'{img(name, x, y, w, h, f"""clip-path="url(#p-{name})" """)}</g>'
-    )
-
-
-def pill(label, x, y, fill, color):
-    _, w = shape(label, 27, 100, 750)
-    return f'<rect x="{x}" y="{y}" width="{n(w + 48)}" height="58" rx="29" fill="{fill}"/>' + text(label, x + 24, y + 38.500, 27, color, wght=750)
-
-
-def cartly():
-    w, h = 1200, 520
-    rail = f'<rect x="560" y="34" width="700" height="9" rx="4.500" fill="{PLUM}"/>'
-    clothes = ""
-    for i, (name, x) in enumerate([("sweater-sun", 590), ("hoodie-rose", 790), ("sweater-cream", 990)]):
-        clothes += f'<g class="swing" style="transform-origin:{x + 85}px 38px;animation-delay:-{i * 1.1:.1f}s">{img(name, x, 24, 170, 170 * (329 if i != 1 else 311) / 240)}</g>'
-    sw = 600
-    shot = (
-        f'<clipPath id="shot"><rect x="560" y="186" width="{sw}" height="700" rx="18"/></clipPath>'
-        f'<rect x="552" y="178" width="{sw + 16}" height="716" rx="25" fill="{PLUM}"/>'
-        + img("cartly-en", 560, 186, sw, sw * 1215 / 1100, 'clip-path="url(#shot)"')
-    )
-    body = (
-        rail + clothes + shot
-        + text("Cartly", 48, 158, 132, "#fff", wdth=118, wght=850)
-        + lines(["Online stores for the Saudi", "market. I work on the public", "site, the merchant dashboard", "and the storefronts, in", "English and Arabic."], 52, 222, 31, "#fff", wght=500)
-        + pill("Visit cartly.sa", 52, 414, "#fff", CARTLY)
-    )
-    save("cartly.svg", w, h, body, SWING, "Cartly", 32, CARTLY)
-
-
-def half(name, shift, title, rows, bg, art, css, link, label, ink="#fff", pill_fill="#fff", pill_ink=None):
-    y = 104
-    head = "".join(text(t, 40, y + i * 66, 68, ink, wdth=112, wght=850) for i, t in enumerate(title))
-    y += (len(title) - 1) * 66 + 58
-    body = art + head + lines(rows, 42, y, 28, ink, wght=500) + pill(link, 40, 542, pill_fill, pill_ink or bg)
-    save(name, 589, 640, body, css, label, 32, bg, shift, 600)
-
-
-def risha():
-    fall = "@keyframes fall{0%{opacity:0;transform:translate(0,226px) rotate(-24deg)}12%{opacity:1}50%{transform:translate(40px,440px) rotate(22deg)}100%{transform:translate(-8px,690px) rotate(-18deg)}}.f{animation:fall 11s linear infinite;transform-box:fill-box;transform-origin:center}"
-    feathers = "".join(
-        f'<g class="f" style="animation-delay:-{d}s">{img(f, x, 0, 60, 203)}</g>'
-        for f, x, d in [("feather-pink", 208, 3.4), ("feather-sun", 92, 7), ("feather-ivory", 156, 10.4)]
-    )
-    half("risha.svg", 0, ["Risha 360"], ["Connects creators and talent", "with companies. I built its", "front end."],
-         RISHA, feathers + phone("risha-home", 318, 268, 226, 6), fall, "risha360.com", "Risha 360")
-
-
-def asmaa():
-    spin = "@keyframes spin{to{transform:rotate(360deg)}}.s{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}"
-    plates = f'<g class="s">{img("tart", 158, 374, 190, 190)}</g><g class="s" style="animation-direction:reverse">{img("fig", 470, 228, 150, 150)}</g>'
-    half("asmaa.svg", 11, ["Diet with", "Asmaa"], ["Recipes and a meal planner.", "I built the site and the", "dashboard behind it."],
-         LEAF, phone("asmaa-recipe", 330, 330, 206, -5) + plates, spin, "Visit the site", "Diet with Asmaa")
-
-
-def furista():
-    bob = "@keyframes bob{from{transform:translateY(-7px) rotate(-3deg)}to{transform:translateY(7px) rotate(3deg)}}.b{animation:bob 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}"
-    half("furista.svg", 0, ["Furista"], ["Handmade wedding pieces and", "gifts. I built the shop, the", "admin panel and the API."],
-         WINE, phone("furista-shop", 318, 392, 226, 5) + f'<g class="b">{img("crown", 300, 246, 256, 188)}</g>', bob, "furista.shop", "Furista")
-
-
-def teaching():
-    bob = "@keyframes hi{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}.h{animation:hi 1.7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}"
-    half("teaching.svg", 11, ["I teach", "coding too"], ["Online lessons for children", "and teens. I built the site", "parents book on."],
-         SKY, f'<g class="h">{img("robot", 272, 312, 312, 337)}</g>', bob, "rewaa.website", "Coding lessons for children", PLUM, PLUM, "#fff")
-
-
 # ---------------------------------------------------------------- stickers
 
 def sticker(label, x, y, size, fill, ink, tilt, i, total, still=False):
@@ -283,7 +201,7 @@ def stickers():
         ["CSS", "Node.js", "Express", "NestJS", "SQL"],
         ["Python", "MongoDB", "Git", "Postman"],
     ]
-    looks = [(SUN, PLUM), (ROSE, "#fff"), (PLUM, "#fff"), (SKY, PLUM), (LEAF, "#fff"), (CARTLY, "#fff"), (RISHA, "#fff")]
+    looks = [(SUN, PLUM), (ROSE, "#fff"), (PLUM, "#fff"), (SKY, PLUM), (LEAF, "#fff"), (BLUE, "#fff"), (PURPLE, "#fff")]
     tilts = [-3, 2, -1.5, 3, -2.5, 1.5, 2.5]
     total = sum(map(len, rows))
     size, gap, i, body = 44, 22, 0, ""
@@ -309,10 +227,5 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     hero("hero.svg", True)
     hero("hero-still.svg", False)
-    cartly()
-    risha()
-    asmaa()
-    furista()
-    teaching()
     stickers()
     links()
