@@ -3,25 +3,23 @@
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/hero-phone-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg">
   <source media="(max-width: 600px)" srcset="assets/hero-phone.svg">
-  <img src="assets/hero.svg" width="100%" alt="Rewaa Arafa, front-end developer in Cairo. Interfaces that fit any screen.">
+  <img src="assets/hero.svg" width="100%" alt="Rewaa Arafa, front-end developer in Cairo">
 </picture>
 </p>
 
-I turn designs into websites and dashboards that load fast and stay clear on any screen. Right now I work on the front end of [Cartly](https://cartly.sa/en). Most of my code is in private repositories.
+I work on the front end of [Cartly](https://cartly.sa/en), mostly in Next.js and TypeScript. All of it runs in Arabic and English.
 
-<a href="https://www.linkedin.com/in/rewaa-arafa"><img src="assets/link-linkedin.svg" height="48" align="middle" alt="Message me on LinkedIn"></a>
-&nbsp;
-<img src="https://komarev.com/ghpvc/?username=RewaaGaber&label=Profile+views&color=c92b63&style=for-the-badge" height="34" align="middle" alt="Profile views">
+Before that I taught front-end for nine months, and I still teach kids to code [online](https://www.rewaa.website/).
+
+Most of my code is in private repos. If you want to talk, I'm on [LinkedIn](https://www.linkedin.com/in/rewaa-arafa).
 
 <p>
-<a href="https://www.linkedin.com/in/rewaa-arafa">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/code-phone-still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/code-still.svg">
-    <source media="(max-width: 600px)" srcset="assets/code-phone.svg">
-    <img src="assets/code.svg" width="100%" alt="Built once. Works in English and in Arabic. Code is typed while the card it describes builds itself, then the card is mirrored for Arabic.">
-  </picture>
-</a>
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/direction-phone-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/direction-still.svg">
+  <source media="(max-width: 600px)" srcset="assets/direction-phone.svg">
+  <img src="assets/direction.svg" width="100%" alt="Hi, I'm Rewaa. I build websites and dashboards. The html tag switches from English to Arabic and the page turns around.">
+</picture>
 </p>
 
 <p>
@@ -29,10 +27,17 @@ I turn designs into websites and dashboards that load fast and stay clear on any
   <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/keyboard-phone-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/keyboard-still.svg">
   <source media="(max-width: 600px)" srcset="assets/keyboard-phone.svg">
-  <img src="assets/keyboard.svg" width="100%" alt="What I build with: Next.js, React, Tailwind CSS, Redux, Bootstrap, TypeScript, JavaScript, HTML, CSS, Python, SQL, Node.js, Express, NestJS, MongoDB, Git and Postman">
+  <img src="assets/keyboard.svg" width="100%" alt="A keyboard with Next.js, React, Tailwind CSS, TypeScript, Redux, Bootstrap, JavaScript, HTML, CSS, Python, SQL, Node.js, Express, NestJS, MongoDB, Git and Postman on its keys">
 </picture>
 </p>
 
+My year on GitHub, until the snake gets to it:
+
 <p>
-<img src="https://raw.githubusercontent.com/RewaaGaber/RewaaGaber/output/snake.svg" width="100%" alt="My year, eaten by a snake: my contribution calendar and the number of days with code">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RewaaGaber/RewaaGaber/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/RewaaGaber/RewaaGaber/output/snake.svg" width="100%" alt="A snake eating the squares of my contribution calendar">
+</picture>
 </p>
+
+![Profile views](https://komarev.com/ghpvc/?username=RewaaGaber&label=views&color=c92b63&style=flat)

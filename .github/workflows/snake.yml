@@ -19,17 +19,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Pinned to the exact code of v3 (3.5.0).
+      # v3.5.0
       - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            today.svg?color_snake=#ff5c93&color_dots=#40244f,#d1941a,#ffb52e,#ffd166,#fff3cf
+            dist/snake.svg?color_snake=#2b1038&color_dots=#eff2f5,#ffd766,#ffb31a,#e8702b,#c92b63
+            dist/snake-dark.svg?color_snake=#e0457b&color_dots=#151b23,#a8750f,#dc9a1c,#ffc533,#ffe9a8
 
-      - name: Put it in my frame
+      # Private work is hidden from this job, so the calendar can come back nearly empty.
+      # Use the one saved on 27 December 2026 until there is more to show.
+      - name: Keep the full year
         run: |
-          mkdir dist
-          python3 design/snake.py today.svg dist/snake.svg
+          days=$(grep -o 'class="c c' dist/snake.svg | wc -l)
+          echo "$days days"
+          if [ "$days" -lt 100 ]; then
+            cp assets/year.svg dist/snake.svg
+            cp assets/year-dark.svg dist/snake-dark.svg
+          fi
 
       - name: Save to the output branch
         working-directory: dist
