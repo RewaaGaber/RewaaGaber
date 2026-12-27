@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v7
+
       # Pinned to the exact code of v3 (3.5.0).
       - uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
         with:
@@ -24,6 +26,19 @@ jobs:
           outputs: |
             dist/snake.svg?color_snake=#c92b63&color_dots=#efe9f2,#ffd766,#ffb31a,#e8702b,#7a2591
             dist/snake-dark.svg?color_snake=#ff5c93&color_dots=#241b2e,#b8790f,#e5a11c,#ffc533,#fff0c2
+
+      # My work is in private repositories. While GitHub hides it, the calendar above is
+      # nearly empty, so use the one drawn from my own view on 27 December 2026.
+      - name: Use my full year if private work is hidden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          active=$(gh api graphql -f login="$LOGIN" \
+            -f query='query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar { weeks { contributionDays { contributionCount } } } } } }' \
+            --jq '[.data.user.contributionsCollection.contributionCalendar.weeks[].contributionDays[] | select(.contributionCount > 0)] | length')
+          echo "Days with public activity: $active"
+          if [ "$active" -lt 100 ]; then cp assets/snake-year/*.svg dist/; fi
 
       - name: Save to the output branch
         working-directory: dist
