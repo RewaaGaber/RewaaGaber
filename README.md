@@ -7,20 +7,11 @@
 </picture>
 </p>
 
-I work on the front end of [Cartly](https://cartly.sa/en), mostly in Next.js and TypeScript. All of it runs in Arabic and English.
+I work on the front end of [Cartly](https://cartly.sa/en), mostly in Next.js and TypeScript.
 
 Before that I taught front-end for nine months, and I still teach kids to code [online](https://www.rewaa.website/).
 
 Most of my code is in private repos. If you want to talk, I'm on [LinkedIn](https://www.linkedin.com/in/rewaa-arafa).
-
-<p>
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/direction-phone-still.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/direction-still.svg">
-  <source media="(max-width: 600px)" srcset="assets/direction-phone.svg">
-  <img src="assets/direction.svg" width="100%" alt="Hi, I'm Rewaa. I build websites and dashboards. The html tag switches from English to Arabic and the page turns around.">
-</picture>
-</p>
 
 <p>
 <picture>
